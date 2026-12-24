@@ -1,0 +1,8 @@
+{
+  "programs": [
+    "collect.py"
+  ],
+  "scope": "Tribunals Ontario publishes time to first hearing. Ontario’s LTB catalogue lists final orders separately.",
+  "selector": "pick",
+  "source": "https://tribunalsontario.ca/en/about/open-data/"
+}

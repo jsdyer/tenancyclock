@@ -1,0 +1,306 @@
+{
+  "orders_by_month": [
+    {
+      "month": "2026-01",
+      "total": 9146,
+      "L1": 4379,
+      "L2": 1390,
+      "L4": 1270,
+      "L9": 83,
+      "T2": 373,
+      "Other": 1651
+    },
+    {
+      "month": "2026-02",
+      "total": 7709,
+      "L1": 3923,
+      "L2": 1080,
+      "L4": 938,
+      "L9": 85,
+      "T2": 380,
+      "Other": 1303
+    },
+    {
+      "month": "2026-03",
+      "total": 8415,
+      "L1": 3959,
+      "L2": 1101,
+      "L4": 1132,
+      "L9": 77,
+      "T2": 567,
+      "Other": 1579
+    },
+    {
+      "month": "2026-04",
+      "total": 7902,
+      "L1": 4036,
+      "L2": 816,
+      "L4": 938,
+      "L9": 66,
+      "T2": 456,
+      "Other": 1590
+    },
+    {
+      "month": "2026-05",
+      "total": 7672,
+      "L1": 3865,
+      "L2": 861,
+      "L4": 878,
+      "L9": 79,
+      "T2": 424,
+      "Other": 1565
+    },
+    {
+      "month": "2026-06",
+      "total": 8422,
+      "L1": 4096,
+      "L2": 1111,
+      "L4": 1098,
+      "L9": 93,
+      "T2": 401,
+      "Other": 1623
+    },
+    {
+      "month": "2026-07",
+      "total": 8065,
+      "L1": 4032,
+      "L2": 1151,
+      "L4": 920,
+      "L9": 72,
+      "T2": 328,
+      "Other": 1562
+    },
+    {
+      "month": "2026-08",
+      "total": 7403,
+      "L1": 3442,
+      "L2": 944,
+      "L4": 962,
+      "L9": 65,
+      "T2": 400,
+      "Other": 1590
+    }
+  ],
+  "first_hearing": [
+    {
+      "quarter_start": "2023-01",
+      "form": "L1",
+      "mean_days": 95.0,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.1
+    },
+    {
+      "quarter_start": "2023-01",
+      "form": "L9",
+      "mean_days": 74.0,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2023-04",
+      "form": "L1",
+      "mean_days": 134.4,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.1
+    },
+    {
+      "quarter_start": "2023-04",
+      "form": "L9",
+      "mean_days": 177.1,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2023-07",
+      "form": "L1",
+      "mean_days": 120.62,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.3374
+    },
+    {
+      "quarter_start": "2023-07",
+      "form": "L9",
+      "mean_days": 143.41,
+      "standard_business_days": 25,
+      "within_standard_pct": 1.7241
+    },
+    {
+      "quarter_start": "2023-10",
+      "form": "L1",
+      "mean_days": 98.7,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.3374
+    },
+    {
+      "quarter_start": "2023-10",
+      "form": "L9",
+      "mean_days": 108.6,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2024-01",
+      "form": "L1",
+      "mean_days": 101.2,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.1
+    },
+    {
+      "quarter_start": "2024-01",
+      "form": "L9",
+      "mean_days": 100.4,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2024-04",
+      "form": "L1",
+      "mean_days": 91.8,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.04
+    },
+    {
+      "quarter_start": "2024-04",
+      "form": "L9",
+      "mean_days": 90.5,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2024-07",
+      "form": "L1",
+      "mean_days": 80.1,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.13
+    },
+    {
+      "quarter_start": "2024-07",
+      "form": "L9",
+      "mean_days": 79.2,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2024-10",
+      "form": "L1",
+      "mean_days": 68.9,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.14
+    },
+    {
+      "quarter_start": "2024-10",
+      "form": "L9",
+      "mean_days": 68.1,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2025-01",
+      "form": "L1",
+      "mean_days": 74.8,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.08
+    },
+    {
+      "quarter_start": "2025-01",
+      "form": "L9",
+      "mean_days": 72.6,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2025-04",
+      "form": "L1",
+      "mean_days": 65.8,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.12
+    },
+    {
+      "quarter_start": "2025-04",
+      "form": "L9",
+      "mean_days": 63.9,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2025-07",
+      "form": "L1",
+      "mean_days": 55.1,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.27
+    },
+    {
+      "quarter_start": "2025-07",
+      "form": "L9",
+      "mean_days": 51.9,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2025-10",
+      "form": "L1",
+      "mean_days": 48.0,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.37
+    },
+    {
+      "quarter_start": "2025-10",
+      "form": "L9",
+      "mean_days": 48.0,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2026-01",
+      "form": "L1",
+      "mean_days": 51.65,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.44
+    },
+    {
+      "quarter_start": "2026-01",
+      "form": "L9",
+      "mean_days": 50.99,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    },
+    {
+      "quarter_start": "2026-04",
+      "form": "L1",
+      "mean_days": 49.5,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.27
+    },
+    {
+      "quarter_start": "2026-04",
+      "form": "L9",
+      "mean_days": 49.6,
+      "standard_business_days": 25,
+      "within_standard_pct": 0.0
+    }
+  ],
+  "provenance": {
+    "order_catalogue": "https://data.ontario.ca/api/3/action/package_show?id=ltb-order-catalogue",
+    "resource": "https://data.ontario.ca/dataset/2110a7ca-e4ef-493e-b8f1-fbeb70384bc1/resource/86e75d11-1c2c-4cd9-9b0d-9fccec302b30/download/ltb_orders-january_2026-august_2026-cli_ordonnances-janvier_2026-aout_2026.csv",
+    "sha256": "8b636ca520174d8ad5457d55a6eab47e68f962bcbec06b1c04dff98573ba4992",
+    "outside_year_excluded": 1,
+    "internal_headers_skipped": 1,
+    "first_hearing_directory": "https://tribunalsontario.ca/en/about/open-data/",
+    "report_sha256_by_quarter_start": {
+      "2023-01": "c9a94bec3ee54746fd69f703aacb8cdddff1331d99f1c9a6517f75702d6d9adf",
+      "2023-04": "9b0ddac402b70d26c2e752b151935f2dfae8bbd9d96c651d925006746a2d4485",
+      "2023-07": "daf3bd49389cc0d2a179f5d0d3d6c3b9fc1a2f2a3410bb6dcb509148714c1f14",
+      "2023-10": "c9868806ce6c0e458b5438c1a3929fbb84ee19c8ff27037c22bf060d247e7eaf",
+      "2024-01": "ed2cdddcf4615c18306749893b310227168973efc29ecb03d2810c57a3a7e5d5",
+      "2024-04": "202e0c428bd60ca49bc9badeec8725cf08d08d27a3e1e1f2795261a969febdc3",
+      "2024-07": "ad8a8cbe075df94ed8dc9fcf37a23106d923e52878a0597e6764f7c150fa17cf",
+      "2024-10": "66362c9e50137a0acd198cec8a0e58b2f7baec63645fbaf08f5c1ebd5c9029f5",
+      "2025-01": "ea7d9fcdb78be0b7a56e45274af20d2e58513f12aaa1e8dfd1bc11da13481784",
+      "2025-04": "37d327f6509c06d4a9a4ee594148b0109c19234c39e915521fd7db8abde63dfc",
+      "2025-07": "d3783a929996fe84256c23620cd908f47363452844712d13baccbf2c9ffe618e",
+      "2025-10": "d79ed0e1f6f754ea56167ce22b15650074aa14822ead429484d89895b79b23dd",
+      "2026-01": "9010c6085ebb478b5f7b0a6787074af9ab40f5a0889480b98e82fb65083a132c",
+      "2026-04": "8d89e28c13a76283a1890836e9a6de99cd6a0a062079669a17e7496feb6e139b"
+    }
+  }
+}

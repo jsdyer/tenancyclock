@@ -1,16 +1,28 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "tenancyclock",
+  "title": "Tenancy Clock",
+  "description": "How long do Ontario tenants and landlords wait for a first hearing? Compare application types and explore monthly counts of published orders.",
+  "category": "places",
+  "tags": [
+    "Ontario",
+    "LTB",
+    "landlord",
+    "tenant",
+    "hearing",
+    "delay",
+    "rent",
+    "arrears",
+    "tribunal",
+    "orders"
+  ],
+  "icon": "calendar-days",
+  "url": "/tenancyclock/",
+  "source": "https://github.com/jsdyer/tenancyclock",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Tribunals Ontario publishes time to first hearing. Ontario’s LTB catalogue lists final orders separately.",
+    "cadence": "Weekly source checks"
   }
 }

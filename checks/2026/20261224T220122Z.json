@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-24T22:02:27+00:00",
+  "started_at": "2026-12-24T22:01:22+00:00",
+  "source_scope": "Tribunals Ontario publishes time to first hearing. Ontario’s LTB catalogue lists final orders separately.",
+  "programs": [
+    "collect.py"
+  ],
+  "sha256": "fed223631da1b9d55093c71b7cbea13ebab25fa23b2de4a595db905627b11508"
+}

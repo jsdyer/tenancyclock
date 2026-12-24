@@ -1,40 +1,54 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Ontario rental hearing wait times | Tenancy Clock</title>
+<meta name="description" content="How long does it take to get a rental hearing in Ontario? Compare quarterly wait times by issue, see service standards and explore published order counts.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
 </head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<body>
+<header><div class="wrap">
+<nav aria-label="Breadcrumb"><a href="https://coolcode.ca/">CoolCode.ca</a> / <strong>Tenancy Clock</strong><span>By Jeffrey Dyer</span></nav>
+<div class="eyebrow">Ontario &nbsp; / &nbsp; Landlord and Tenant Board</div>
+<h1>How long until a rental hearing?</h1>
+<p>Does a tenant asking for repairs wait longer than a landlord seeking unpaid rent? Pick two issues to compare the time to a first hearing in Ontario.</p>
+<small>No account · No tracking · Official sources</small></div></header>
+<main class="wrap">
+<noscript>Download the <a href="hearings.csv">hearing averages</a> and <a href="orders.csv">order counts</a> or enable JavaScript to compare them.</noscript>
+<section aria-labelledby="title">
+<div class="row"><h2 id="title">Compare the waits</h2><span class="eyebrow">Ontario averages</span></div>
+<div class="controls">
+<div><label for="pick"><i class="dot"></i>First issue</label><select id="pick"></select></div>
+<div><label for="other"><i class="dot accent"></i>Compare with</label><select id="other"></select></div>
+<div><label for="when">Quarter</label><select id="when"></select></div>
+</div>
+<div class="pair" id="result" aria-live="polite"></div>
+<p class="insight" id="gap"></p>
+<p class="hint">The clock runs from application processing to the first hearing. These averages can’t predict your hearing date. The tribunal reports the average in days and its service standard in business days.</p>
+<div class="row sub"><h3 id="plotTitle">The wait over time</h3>
+<select id="unit" aria-label="Chart measure"><option value="mean_days">Average days</option><option value="within_standard_pct">% within standard</option></select></div>
+<div class="row" id="legend"></div>
+<figure><div id="plot"></div><figcaption id="plotNote"></figcaption></figure>
+<div class="row actions"><button id="prev">← Earlier</button><b id="date"></b><button id="next">Later →</button></div>
+<p class="hint">View the source workbooks for this quarter &nbsp; <a id="linkA">First</a> · <a id="linkB">Second</a> · <a href="hearings.csv" download>All averages (CSV)</a></p>
+</section>
+<section><h2>What can someone apply for?</h2>
+<p id="formsNote"></p><div class="bars" id="forms"></div>
+<p class="hint">Choose any issue to put it in the first slot above. These are selected single-form rows. The LTB handles additional categories and combinations. <a href="https://tribunalsontario.ca/ltb/forms/">See the official forms</a>.</p>
+</section>
+<section><div class="eyebrow">Separate data series &nbsp; / &nbsp; Final orders</div>
+<h2>What shows up in the order catalogue?</h2>
+<p>Each row is a published record. A case may appear more than once, and confidential orders are excluded. These counts cannot tell us how many people lost their homes.</p>
+<div class="controls"><div><label for="code">Order record type</label><select id="code"></select></div><div><label for="op">Display</label><select id="op"><option value="n">Number of rows</option><option value="pct">Share of the month</option></select></div></div>
+<p id="summary" class="insight" aria-live="polite"></p><div id="orders" class="bars"></div>
+<p class="hint" id="catalogue"></p>
+<p class="hint"><a href="https://data.ontario.ca/dataset/ltb-order-catalogue">Ontario order catalogue</a> · <a href="orders.csv" download>Monthly totals (CSV)</a></p>
+</section>
+<details><summary>Data, methods and what the numbers leave out</summary>
+<p><a href="https://tribunalsontario.ca/en/about/open-data/">Tribunals Ontario, Average Days to First Hearing</a> · © King’s Printer for Ontario. The dashboard follows provincial averages for selected single forms. L1 and L9 use a 25-business-day standard. The other selected forms use 30. We read the share within the standard directly from the workbook. We never derive it from the average. A dash means no usable figure, while a reported zero may reflect rounding.</p>
+<p>The quarter labels follow calendar months. A quarter can include hearings for previously processed applications. Different mixes of cases, backlog work and reporting practices can all affect comparisons. The workbooks do not give us enough information to calculate an overall weighted average. Missing observations remain blank in the download.</p>
+<p>The monthly catalogue uses province-wide row totals, with exact application codes and a combined category for everything else. This archive keeps aggregate counts only and never links individual records to hearing statistics. The two datasets have different coverage, dates and counting units. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>.</p>
+<p id="fresh"></p><p>All comparisons run in your browser. No case information is needed or collected. Use the <a href="https://tribunalsontario.ca/ltb/">LTB website</a> for current procedures and case-specific help. <a href="https://github.com/jsdyer/tenancyclock">Review the archived editions and code</a>.</p>
+</details>
+<footer><strong>Keep exploring</strong><a href="https://coolcode.ca/rentaldesk/">Rental Desk</a><a href="https://coolcode.ca/stayregister/">Stay Register</a><a href="https://coolcode.ca/">CoolCode.ca</a></footer>
+</main></body></html>
