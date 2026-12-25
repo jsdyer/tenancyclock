@@ -1,7 +1,7 @@
 {
   "id": "tenancyclock",
   "title": "Tenancy Clock",
-  "description": "How long do Ontario tenants and landlords wait for a first hearing? Compare application types and explore monthly counts of published orders.",
+  "description": "How long did Ontario renters wait for a repair hearing? Flip through the calendar, compare issues and explore published order counts.",
   "category": "places",
   "tags": [
     "Ontario",
@@ -13,7 +13,12 @@
     "rent",
     "arrears",
     "tribunal",
-    "orders"
+    "orders",
+    "maintenance",
+    "repairs",
+    "wait times",
+    "calendar",
+    "first hearing"
   ],
   "icon": "calendar-days",
   "url": "/tenancyclock/",

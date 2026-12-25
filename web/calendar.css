@@ -1,0 +1,126 @@
+/* The paper calendar above the full query controls */
+header h1{font-size:clamp(2rem,4vw,3rem);max-width:100%}
+body header{padding:1rem 0}
+header p{margin:.38rem 0 .2rem;font-size:1.02rem}
+header .eyebrow{margin:0 0 .25rem}
+main{padding-top:1rem}
+#calendar{
+ --night:#22234c;--orange:#ffbd7d;--blue:#a1ddd6;
+ padding:0;border:1px solid #adafd4;border-radius:18px;background:#fffaee;
+ box-shadow:0 5px 0 #27255512;overflow:hidden;scroll-margin-top:1rem
+}
+.cal-pair{display:grid;grid-template-columns:1.1fr 1fr}
+.cal-pair>div{min-width:0}
+#waitScene{background:var(--night);color:#fff;display:flex;flex-direction:column}
+#waitScene img{display:block;width:100%;height:auto}
+.cal-sheet{padding:.88rem clamp(.95rem,2.3vw,1.68rem) 1rem;margin:auto 0}
+.cal-kicker{font-weight:750;font-size:.81rem;line-height:1.4;color:#5638a3;text-transform:uppercase;letter-spacing:.08em}
+.cal-sheet .cal-kicker{color:#c0c8f7;font-size:.74rem}
+.cal-period{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem .56rem;margin:.62rem 0 .38rem}
+.cal-period span{font-weight:550;font-size:.96rem}
+.cal-period b{letter-spacing:-.035em;font-size:1.3rem;line-height:1.24;color:var(--orange)}
+#endValue{color:var(--blue)}
+.cal-strip{
+ --paper-color:var(--orange);
+ display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:6px 4px;
+ perspective:500px;min-height:1.8rem;align-items:start;
+}
+#afterWait{--paper-color:var(--blue)}
+.cal-strip.unturned{background:linear-gradient(90deg,#393b69,#3b3c6c66);border-radius:5px;border:1px dashed #777ba8}
+.cal-strip span{
+ width:100%;max-width:40px;aspect-ratio:1/1.04;
+ position:relative;transform-origin:50% 0;
+ background:linear-gradient(to right,var(--paper-color) var(--page-part),#484c78 var(--page-part));
+ border-radius:3px;box-shadow:0 2px #09092e;
+}
+.cal-strip span:before,.cal-strip span:after{content:"";position:absolute}
+.cal-strip span:before{
+ inset:0 0 auto;height:31%;border-bottom:1px solid #24236188;
+ background:radial-gradient(ellipse 7.5% 24% at 25% 34%,#252555 84%,transparent 100%),
+ radial-gradient(ellipse 7.5% 24% at 75% 34%,#252555 84%,transparent 100%)
+}
+.cal-strip span:after{
+ inset:43% 14% 12%;
+ background:radial-gradient(ellipse 21% 24% at center,#24255377 80%,transparent 100%) 0 0 / 33.333% 50%;
+}
+.cal-key{margin-top:.94rem;color:#d1d6f7;font-size:.83rem;line-height:1.42}
+.cal-turn{padding:clamp(1.1rem,2.5vw,2.1rem);align-self:center}
+#waitTitle{font-size:clamp(1.88rem,3.6vw,2.68rem);margin:.63rem 0 0;color:var(--night);font-weight:600;line-height:1.06;outline:none}
+#calendar p{line-height:1.43;margin-top:.72rem}
+#calendar p:empty{display:none}
+#calendar button{font-size:.94rem;font-weight:650;border-color:#484686}
+#calendar .cal-button,#dayGuesses button{background:var(--tone);color:white}
+#calendar button:hover{background:#eeebff}
+#calendar .cal-button:hover,#dayGuesses button:hover{background:var(--night)}
+#dayGuesses{display:flex;gap:.5rem;margin:1rem 0 .45rem;flex-wrap:wrap}
+#dayGuesses button{flex:1 1 5rem;padding:.65rem .38rem;font-size:1rem;white-space:nowrap}
+#calendar .cal-link{
+ background:transparent;color:#383286;text-decoration:underline;text-underline-offset:.22em;
+ border:none;padding:.25rem 0;text-align:left
+}
+#calendar .cal-link:hover{color:var(--alt)}
+.cal-line{display:flex;gap:.25rem 1.2rem;align-items:center;flex-wrap:wrap}
+.cal-turn>.cal-line{justify-content:space-between;border-top:1px solid #cbc5b9;margin-top:.95rem;padding-top:.75rem}
+#waitAnswer .cal-line{margin-top:1rem}
+#waitNotice,#copyNotice{font-size:.92rem;font-weight:620;overflow-wrap:anywhere}
+#waitSettings,.cal-foot{padding:.8rem clamp(.95rem,2.3vw,1.68rem);border-top:1px solid var(--line);background:white}
+#waitSettings .controls{margin:0 0 .7rem}
+#waitSettings .controls>div{flex:1 1 155px}
+#waitSettings .controls>div:first-child{flex:1.5 1 265px}
+#waitSettings .cal-line{gap:.45rem .8rem}
+#calendar .cal-foot p{font-size:.92rem;margin:0}
+.cal-foot .cal-line{font-size:.91rem}
+#title{scroll-margin-top:1.3rem}
+@media (prefers-reduced-motion:no-preference) {
+ .cal-strip span{animation:page-turn .45s ease-out var(--lag) backwards}
+ @keyframes page-turn{from{transform:rotateX(89deg);opacity:.4}to{transform:rotateX(0);opacity:1}}
+}
+@media(max-width:920px){
+ .cal-pair{grid-template-columns:1fr 1fr}
+ .cal-turn{padding:1rem}
+ .cal-line{column-gap:.85rem}
+ #calendar .cal-turn button{font-size:.9rem}
+ #waitTitle{font-size:1.88rem}
+ .cal-strip{gap:5px 3px}
+}
+@media(max-width:730px){
+ .cal-pair{grid-template-columns:minmax(0,1fr)}
+ .guessing #waitScene{display:contents}
+ .guessing .cal-sheet{order:2;background:var(--night);margin:0;padding-top:1rem}
+ .cal-turn{padding:1rem}
+ .cal-turn>.cal-line{margin-top:.4rem;padding-top:.42rem}
+ #waitTitle{font-size:1.76rem;margin-top:.36rem}
+ .cal-sheet{padding:.56rem .95rem .75rem}
+ .cal-period{margin:.4rem 0 .32rem}
+ .cal-period span{font-size:.88rem}
+ .cal-key{font-size:.79rem;margin-top:.55rem}
+ #calendar p{margin-top:.45rem}
+ .cal-strip{min-height:1.26rem}
+ #dayGuesses{margin:.7rem 0 .1rem}
+ .cal-foot .cal-line{row-gap:.55rem}
+ .cal-foot{padding-bottom:1rem}
+ #calendar .cal-foot button{width:100%;margin-bottom:-.65rem}
+}
+@media(max-width:430px){
+ main{padding-top:.73rem}
+ body header{padding:.64rem 0}
+ body header h1{font-size:clamp(1.4rem,6.5vw,1.8rem)}
+ body header p{font-size:.94rem;line-height:1.3}
+ .cal-period b{font-size:1.1rem}
+ .cal-strip{gap:4px 2px}
+ #dayGuesses{gap:.27rem}
+ header .eyebrow{font-size:.71rem}
+ #calendar .cal-turn #dayGuesses button{white-space:normal;line-height:1.25;padding:.5rem .17rem;font-size:.93rem}
+}
+@media(max-width:380px), (min-width:731px) and (max-width:790px){
+ #dayGuesses span{display:block;font-size:.84rem}
+}
+@media(forced-colors:active){
+ .cal-strip span{outline:1px solid CanvasText;forced-color-adjust:none}
+ #calendar button{border:1px solid ButtonText}
+}
+@media print{
+ #calendar{break-inside:avoid;print-color-adjust:exact}
+ #calendar button,#waitSettings,#dayGuesses,.cal-turn>.cal-line{display:none}
+ .cal-strip span{animation:none}
+}

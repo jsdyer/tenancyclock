@@ -4,17 +4,65 @@
 <title>Compare Ontario rental hearing wait times | Tenancy Clock</title>
 <meta name="description" content="How long does it take to get a rental hearing in Ontario? Compare quarterly wait times by issue, see service standards and explore published order counts.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calendar.css">
 <script defer src="data.js"></script><script defer src="app.js"></script>
+<script type="module" src="calendar.mjs"></script>
 </head>
 <body>
 <header><div class="wrap">
-<nav aria-label="Breadcrumb"><a href="https://coolcode.ca/">CoolCode.ca</a> / <strong>Tenancy Clock</strong><span>By Jeffrey Dyer</span></nav>
-<div class="eyebrow">Ontario &nbsp; / &nbsp; Landlord and Tenant Board</div>
+<div class="eyebrow">Tenancy Clock &nbsp; / &nbsp; Ontario</div>
 <h1>How long until a rental hearing?</h1>
-<p>Does a tenant asking for repairs wait longer than a landlord seeking unpaid rent? Pick two issues to compare the time to a first hearing in Ontario.</p>
-<small>No account · No tracking · Official sources</small></div></header>
+<p>Compare the wait for a first hearing at Ontario’s Landlord and Tenant Board.</p>
+<small data-coolcode-commitments>No account · No tracking · Official sources</small></div></header>
 <main class="wrap">
 <noscript>Download the <a href="hearings.csv">hearing averages</a> and <a href="orders.csv">order counts</a> or enable JavaScript to compare them.</noscript>
+<section id="calendar" hidden aria-labelledby="waitTitle">
+ <div class="cal-pair">
+  <div id="waitScene">
+   <img src="street.svg" alt="" width="640" height="160">
+   <div class="cal-sheet">
+    <div class="cal-kicker">Ontario · Average days to first hearing</div>
+    <div class="cal-period"><span id="startLabel"></span><b id="startValue"></b></div>
+    <div class="cal-strip" id="beforeWait" aria-hidden="true"></div>
+    <div class="cal-period"><span id="endLabel"></span><b id="endValue"></b></div>
+    <div class="cal-strip" id="afterWait" aria-hidden="true"></div>
+    <div class="cal-key">Each full page shows 30 days. The last page can be partial.</div>
+   </div>
+  </div>
+  <div class="cal-turn">
+   <div class="cal-kicker" id="waitName"></div>
+   <h2 id="waitTitle" tabindex="-1"></h2>
+   <div id="waitPlay">
+    <p id="waitPrompt"></p>
+    <div id="dayGuesses" role="group" aria-labelledby="waitTitle"></div>
+    <button class="cal-link" id="waitSkip">Show the comparison →</button>
+   </div>
+   <div id="waitAnswer" hidden>
+    <p id="waitStory"></p>
+    <div class="cal-line"><button class="cal-button" id="nextWait">Try another issue →</button>
+     <button class="cal-link" id="waitReplay">Flip again</button></div>
+   </div>
+   <p id="waitNotice" role="status"></p>
+   <div class="cal-line"><button class="cal-link" id="waitCustomize" aria-controls="waitSettings" aria-expanded="false">Change issue or dates</button>
+    <button id="copyWait">Copy link</button></div>
+   <p id="copyNotice" role="status"></p>
+  </div>
+ </div>
+ <div id="waitSettings" hidden>
+  <div class="controls">
+   <div><label for="waitForm">Issue</label><select id="waitForm"></select></div>
+   <div><label for="waitFrom">Earlier quarter</label><select id="waitFrom"></select></div>
+   <div><label for="waitTo">Later quarter</label><select id="waitTo"></select></div>
+  </div>
+  <div class="cal-line"><button class="cal-button" id="showWait">Compare these waits</button><button id="playWait">Let me guess</button>
+  <span class="hint">Only quarters with a reported average are available.</span></div>
+ </div>
+ <div class="cal-foot">
+  <p>From application processing to the first hearing. These historical averages can’t predict an individual wait.</p>
+  <div class="cal-line"><button class="cal-link" id="openWaitPlot">Compare issues ↓</button>
+   <a id="waitSourceA"></a><a id="waitSourceB"></a></div>
+ </div>
+</section>
 <section aria-labelledby="title">
 <div class="row"><h2 id="title">Compare the waits</h2><span class="eyebrow">Ontario averages</span></div>
 <div class="controls">
@@ -46,9 +94,9 @@
 </section>
 <details><summary>Data, methods and what the numbers leave out</summary>
 <p><a href="https://tribunalsontario.ca/en/about/open-data/">Tribunals Ontario, Average Days to First Hearing</a> · © King’s Printer for Ontario. The dashboard follows provincial averages for selected single forms. L1 and L9 use a 25-business-day standard. The other selected forms use 30. We read the share within the standard directly from the workbook. We never derive it from the average. A dash means no usable figure, while a reported zero may reflect rounding.</p>
-<p>The quarter labels follow calendar months. A quarter can include hearings for previously processed applications. Different mixes of cases, backlog work and reporting practices can all affect comparisons. The workbooks do not give us enough information to calculate an overall weighted average. Missing observations remain blank in the download.</p>
+<p>The calendar groups days into 30-day pages to show elapsed time. Each workbook lists the form in column A and the average in column B on the first sheet. We subtract the earlier average from the later one, then divide the change in days by seven to show weeks. The quarter labels follow calendar months. A quarter can include hearings for previously processed applications. Different mixes of cases, backlog work and reporting practices can all affect comparisons. The workbooks do not give us enough information to calculate an overall weighted average. Missing observations remain blank in the download.</p>
 <p>The monthly catalogue uses province-wide row totals, with exact application codes and a combined category for everything else. This archive keeps aggregate counts only and never links individual records to hearing statistics. The two datasets have different coverage, dates and counting units. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>.</p>
 <p id="fresh"></p><p>All comparisons run in your browser. No case information is needed or collected. Use the <a href="https://tribunalsontario.ca/ltb/">LTB website</a> for current procedures and case-specific help. <a href="https://github.com/jsdyer/tenancyclock">Review the archived editions and code</a>.</p>
 </details>
-<footer><strong>Keep exploring</strong><a href="https://coolcode.ca/rentaldesk/">Rental Desk</a><a href="https://coolcode.ca/stayregister/">Stay Register</a><a href="https://coolcode.ca/">CoolCode.ca</a></footer>
+<footer><strong>Keep exploring</strong><a href="https://coolcode.ca/rentaldesk/">Rental Desk</a><a href="https://coolcode.ca/stayregister/">Stay Register</a><a href="https://coolcode.ca/">CoolCode.ca</a><span>By Jeffrey Dyer</span></footer>
 </main></body></html>
